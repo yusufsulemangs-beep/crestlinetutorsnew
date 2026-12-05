@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crestline Tutors | 11+ Preparation</title>
+  <meta name="description" content="One-to-one 11+ preparation, online or in person in Mitcham, in Maths, English, Verbal and Non-Verbal Reasoning, for Years 4 and 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #0b1f3a; background: #f4f6f9; }
+
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; background: #f4f6f9; border-bottom: 1px solid #dde3ea; position: sticky; top: 0; z-index: 10; }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: #0b1f3a; text-decoration: none; }
+    .nav-logo span { color: #1d4e89; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 13px; color: #555; text-decoration: none; }
+    .nav-cta { background: #1d4e89; color: #fff !important; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+
+    /* PAGE SYSTEM */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero { padding: 5rem 2rem 4rem; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #1d4e89; margin-bottom: 1rem; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 600; line-height: 1.1; color: #0b1f3a; margin-bottom: 1.25rem; letter-spacing: -1px; }
+    .hero h1 em { font-style: italic; font-weight: 300; color: #1d4e89; }
+    .hero-sub { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: #1d4e89; color: #fff; padding: 11px 22px; border-radius: 7px; font-size: 14px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
+    .btn-secondary { background: transparent; color: #1d4e89; padding: 11px 22px; border-radius: 7px; font-size: 14px; font-weight: 500; border: 1.5px solid #1d4e89; cursor: pointer; text-decoration: none; display: inline-block; }
+    .hero-card { background: #fff; border-radius: 14px; padding: 1.5rem; border: 1px solid #dde3ea; }
+    .hero-card-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .stat-row { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: #1d4e89; line-height: 1; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 3px; }
+    .placement-list { display: flex; flex-direction: column; gap: 6px; }
+    .placement { background: #eef2f7; border-radius: 7px; padding: 9px 12px; font-size: 12px; color: #1d4e89; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+    .placement::before { content: '✓'; font-size: 11px; }
+
+    /* TRUST BAR */
+    .trust-bar { background: #1d4e89; padding: 1rem 2rem; }
+    .trust-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .trust-item { text-align: center; }
+    .trust-num { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; color: #fff; }
+    .trust-label { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+    /* SECTIONS */
+    .section-white { background: #fff; padding: 4rem 2rem; border-top: 1px solid #dde3ea; border-bottom: 1px solid #dde3ea; }
+    .section-cream { padding: 4rem 2rem; background: #f4f6f9; }
+    .section-dark { background: #0b1f3a; padding: 4rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #1d4e89; margin-bottom: 0.5rem; font-weight: 500; }
+    .section-title { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: #0b1f3a; margin-bottom: 2.5rem; letter-spacing: -0.5px; }
+    .section-body { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 2rem; max-width: 680px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #d4b45a; margin-bottom: 0.5rem; font-weight: 500; }
+    .about-title { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .about-body { font-size: 14px; color: #c5cfdd; line-height: 1.8; }
+    .credential { background: #14294a; border-radius: 9px; padding: 1rem 1.25rem; border: 1px solid #243b5f; margin-bottom: 10px; }
+    .credential-title { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 2px; }
+    .credential-sub { font-size: 12px; color: #5c6a7e; }
+
+    /* SUBJECTS */
+    .subjects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .subject-card { background: #f4f6f9; border-radius: 10px; padding: 1.25rem; border: 1px solid #dde3ea; }
+    .subject-icon { font-size: 22px; margin-bottom: 10px; }
+    .subject-name { font-size: 15px; font-weight: 500; color: #0b1f3a; margin-bottom: 4px; }
+    .subject-desc { font-size: 12px; color: #5c6a7e; line-height: 1.5; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+    .step { text-align: center; padding: 1.25rem 0.75rem; }
+    .step-num { width: 40px; height: 40px; border-radius: 50%; background: #1d4e89; color: #fff; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .step-num.gold { background: #f59e0b; }
+    .step-title { font-size: 13px; font-weight: 500; color: #0b1f3a; margin-bottom: 5px; }
+    .step-desc { font-size: 11px; color: #5c6a7e; line-height: 1.6; }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .why-card { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; border: 1px solid #dde3ea; display: flex; gap: 1rem; align-items: flex-start; }
+    .why-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .why-title { font-size: 14px; font-weight: 500; color: #0b1f3a; margin-bottom: 4px; }
+    .why-desc { font-size: 12px; color: #5c6a7e; line-height: 1.6; }
+
+    /* PRICING */
+    .pricing-card { background: #fff; border-radius: 14px; padding: 2.5rem; border: 1px solid #dde3ea; max-width: 480px; margin: 0 auto 2rem; text-align: center; }
+    .pricing-card .price-big { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 600; color: #1d4e89; line-height: 1; }
+    .pricing-card .price-sub { font-size: 14px; color: #888; margin-bottom: 1.5rem; }
+    .pricing-card .price-features { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+    .pricing-card .price-features li { font-size: 14px; color: #555; display: flex; gap: 8px; align-items: flex-start; }
+    .pricing-card .price-features li::before { content: '✓'; color: #1d4e89; font-weight: 600; flex-shrink: 0; }
+    .free-banner { background: #eef2f7; border: 1.5px solid #1d4e89; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .free-banner-icon { font-size: 28px; flex-shrink: 0; }
+    .free-banner-title { font-size: 15px; font-weight: 500; color: #1d4e89; margin-bottom: 3px; }
+    .free-banner-desc { font-size: 13px; color: #555; line-height: 1.5; }
+    .group-banner { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .group-banner-icon { font-size: 28px; flex-shrink: 0; }
+    .group-banner-title { font-size: 15px; font-weight: 500; color: #15803d; margin-bottom: 3px; }
+    .group-banner-desc { font-size: 13px; color: #555; line-height: 1.5; }
+
+    /* CTA BOXES */
+    .cta-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 700px; margin: 0 auto; }
+    .cta-box { background: #fff; border-radius: 12px; padding: 1.5rem; border: 1px solid #dde3ea; text-align: center; }
+    .cta-box.blue { background: #1d4e89; border-color: #1d4e89; }
+    .cta-box-icon { font-size: 28px; margin-bottom: 0.75rem; }
+    .cta-box-title { font-size: 16px; font-weight: 500; color: #0b1f3a; margin-bottom: 6px; }
+    .cta-box.blue .cta-box-title { color: #fff; }
+    .cta-box-desc { font-size: 13px; color: #5c6a7e; line-height: 1.6; margin-bottom: 1rem; }
+    .cta-box.blue .cta-box-desc { color: rgba(255,255,255,0.7); }
+    .cta-box-btn { display: inline-block; padding: 9px 20px; border-radius: 7px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1.5px solid #1d4e89; color: #1d4e89; background: transparent; cursor: pointer; }
+    .cta-box.blue .cta-box-btn { background: #fff; color: #1d4e89; border-color: #fff; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .testimonial { background: #f4f6f9; border-radius: 12px; padding: 1.5rem; border: 1px solid #dde3ea; }
+    .stars { color: #f59e0b; font-size: 13px; margin-bottom: 0.75rem; }
+    .testimonial-text { font-size: 13px; color: #444; line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+    .testimonial-author { font-size: 12px; font-weight: 500; color: #1d4e89; }
+    .testimonial-role { font-size: 11px; color: #999; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid #dde3ea; padding: 1.1rem 0; cursor: pointer; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 14px; font-weight: 500; color: #0b1f3a; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .faq-arrow { color: #1d4e89; font-size: 18px; transition: transform 0.2s; flex-shrink: 0; }
+    .faq-a { font-size: 13px; color: #5c6a7e; line-height: 1.7; margin-top: 0.6rem; display: none; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* RESOURCES PAGE */
+    .resources-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .resource-card { background: #fff; border-radius: 12px; padding: 1.5rem; border: 1px solid #dde3ea; position: relative; }
+    .coming-soon-badge { position: absolute; top: 12px; right: 12px; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .resource-icon { font-size: 28px; margin-bottom: 0.75rem; }
+    .resource-title { font-size: 15px; font-weight: 500; color: #0b1f3a; margin-bottom: 5px; }
+    .resource-desc { font-size: 13px; color: #5c6a7e; line-height: 1.6; }
+
+    /* FOOTER */
+    footer { background: #0b1f3a; padding: 2rem; }
+    .footer-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+    .footer-logo { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+    .footer-logo span { color: #d4b45a; }
+    .footer-desc { font-size: 12px; color: #5c6a7e; line-height: 1.6; }
+    .footer-heading { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #555; font-weight: 500; margin-bottom: 0.75rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-links a { font-size: 13px; color: #888; text-decoration: none; cursor: pointer; }
+    .footer-bottom { max-width: 900px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid #14294a; font-size: 11px; color: #555; text-align: center; }
+
+    /* NOTICE + FEES */
+    .notice { background:#fff; border-bottom:1px solid #dde3ea; padding:.75rem 1.25rem; text-align:center; font-size:13px; color:#0b1f3a; }
+    .notice a { color:#1d4e89; }
+    .section-eyebrow, .hero-tag { color:#1d4e89; }
+    .section-title::after { content:""; display:block; width:44px; height:2px; background:#b8952e; margin-top:12px; }
+    [style*="text-align:center"] > .section-title::after { margin-left:auto; margin-right:auto; }
+    .btn-primary, .nav-cta { background:#0b1f3a; }
+    .trust-bar { background:#0b1f3a; border-top:2px solid #b8952e; }
+    footer { border-top:2px solid #b8952e; }
+    .footer-desc, .footer-heading, .footer-bottom, .credential-sub { color:#9aa8bd; }
+    .subjects-grid { grid-template-columns:repeat(2,1fr); }
+    .subject-card { border-top:3px solid #0b1f3a; }
+    .section-title[style*="center"]::after { margin-left:auto; margin-right:auto; }
+    .fee-intro { color:#5c6a7e; font-size:15px; margin-bottom:2rem; }
+    .fee-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:20px; margin-bottom:2rem; text-align:left; }
+    .fee-card { background:#fff; border:1px solid #dde3ea; border-top:3px solid #0b1f3a; border-radius:8px; padding:1.5rem 1.25rem .5rem; }
+    .fee-card h3 { font-family:'Fraunces',serif; font-size:21px; color:#0b1f3a; }
+    .fee-card table { width:100%; border-collapse:collapse; margin-top:1rem; font-size:14px; font-variant-numeric:tabular-nums; }
+    .fee-card th, .fee-card td { padding:13px 0 13px 8px; border-top:1px solid #dde3ea; text-align:right; font-weight:500; }
+    .fee-card tr > :first-child { text-align:left; padding-left:0; }
+    .fee-card tbody th { font-weight:400; }
+    .fee-card thead th { font-size:12px; color:#5c6a7e; }
+    .fee-note { font-size:13px; color:#5c6a7e; margin-top:1.25rem; }
+    .fee-note a, .faq-a a { color:#1d4e89; }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem 2rem; }
+      .hero h1 { font-size: 34px; }
+      .subjects-grid, .why-grid, .about-grid, .cta-boxes, .resources-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      nav { padding: 1rem; }
+      .nav-cta { font-size: 12px !important; padding: 7px 10px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo" onclick="showPage('main'); return false;">Crestline<span>Tutors</span></a>
+    <div class="nav-links">
+      <a href="#about" onclick="showPage('main')">About</a>
+      <a href="#subjects" onclick="showPage('main')">11+ Programme</a>
+      <a href="#pricing" onclick="showPage('main')">Pricing</a>
+      <a href="#faq" onclick="showPage('main')">FAQ</a>
+      <a href="#" onclick="showPage('resources'); return false;">Resources & Mock Tests</a>
+      <a href="#signup" onclick="showPage('main')" class="nav-cta">Book Free First Lesson</a>
+    </div>
+  </nav>
+
+  <!-- ======== MAIN PAGE ======== -->
+  <div id="page-main" class="page active">
+
+    <!-- TRANSPARENCY BANNER -->
+    <div class="notice">Crestline Tutors is run by Yusuf, a 14-year-old grammar school student. Parents are encouraged to read the <a href="#about">About section</a> before booking.</div>
+
+    <!-- 1. HERO -->
+    <section style="background:#f4f6f9;">
+      <div class="hero">
+        <div>
+          <p class="hero-tag">11+ Preparation · Years 4 and 5</p>
+          <h1>Focused preparation for the <em>11+.</em></h1>
+          <p class="hero-sub">One-to-one 11+ preparation, online or in person in Mitcham, with Yusuf, a 14-year-old grammar school student who achieved the top SATs score in his year group. He has sat these kinds of exams recently, and teaches with that experience. Your first lesson is free: real teaching from the start, and a chance to see exactly where your child is.</p>
+          <div class="hero-btns">
+            <a href="#signup" class="btn-primary">Book your free first lesson</a>
+            <a href="#about" class="btn-secondary">About Yusuf</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-label">Track record</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-num">Top</div><div class="stat-label">SATs score in year group</div></div>
+            <div class="stat"><div class="stat-num">11+</div><div class="stat-label">our sole focus</div></div>
+          </div>
+          <div class="placement-list">
+            <div class="placement">Wallington High School for Girls</div>
+            <div class="placement">Whitgift School</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRUST BAR -->
+    <div class="trust-bar">
+      <div class="trust-inner">
+        <div class="trust-item"><div class="trust-num">4</div><div class="trust-label">11+ exam areas covered</div></div>
+        <div class="trust-item"><div class="trust-num">#1</div><div class="trust-label">SATs score in year group</div></div>
+        <div class="trust-item"><div class="trust-num">2</div><div class="trust-label">Selective school placements</div></div>
+        <div class="trust-item"><div class="trust-num">FREE</div><div class="trust-label">First lesson, always</div></div>
+      </div>
+    </div>
+
+    <!-- 3. ABOUT -->
+    <section class="section-dark" id="about">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div>
+            <p class="about-eyebrow">About Crestline</p>
+            <h2 class="about-title">I know what it takes — because I've just done it.</h2>
+            <p class="about-body">Crestline Tutors was founded by Yusuf, a 14-year-old grammar school student. He achieved the highest SATs score in his year group and launched Crestline to help other children prepare for the 11+.<br><br>He sat selective school exams recently, knows what the pressure feels like, and explains things in a way that makes sense to younger students.<br><br>Every child gets focus, patience and structured preparation built around their own gaps.</p>
+          </div>
+          <div>
+            <div class="credential"><div class="credential-title">Grammar school student</div><div class="credential-sub">Founder · 14 years old</div></div>
+            <div class="credential"><div class="credential-title">Highest SATs score in year group</div><div class="credential-sub">Top-percentile result, KS2</div></div>
+            <div class="credential"><div class="credential-title">Proven student outcomes</div><div class="credential-sub">Placements at Wallington High & Whitgift</div></div>
+            <div class="credential"><div class="credential-title">Active tutoring practice</div><div class="credential-sub">Listed on Fiverr, Superprof & MyPocketSkill</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUBJECTS -->
+    <section class="section-white" id="subjects">
+      <div class="section-inner">
+        <p class="section-eyebrow">What we cover</p>
+        <h2 class="section-title">11+ preparation</h2>
+        <p class="section-body">Every session is planned around your child: their year group, their weaker areas and the exams they are preparing for.</p>
+        <div class="subjects-grid">
+          <div class="subject-card"><div class="subject-name">Maths</div><div class="subject-desc">Arithmetic, fractions, ratio, geometry and multi-step problem solving, with clear method under timed conditions.</div></div>
+          <div class="subject-card"><div class="subject-name">English</div><div class="subject-desc">Comprehension, comparing texts, spelling, punctuation, grammar, vocabulary and writing.</div></div>
+          <div class="subject-card"><div class="subject-name">Verbal Reasoning</div><div class="subject-desc">Word relationships, codes, sequences and logic, with a method for each question type.</div></div>
+          <div class="subject-card"><div class="subject-name">Non-Verbal Reasoning</div><div class="subject-desc">Patterns, shapes, rotations and spatial reasoning, practised until the approach is familiar.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="section-cream">
+      <div class="section-inner">
+        <p class="section-eyebrow">The process</p>
+        <h2 class="section-title" style="margin-bottom:1rem;">How it works</h2>
+        <p class="section-body">From your free first lesson through to consistent progress — here's exactly what to expect when you work with Crestline.</p>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-title">Book your free first lesson</div><div class="step-desc">Email us your child's details and we'll confirm a time that works for you.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-title">Your free first lesson</div><div class="step-desc">Real teaching from the start — completely free. I work through questions with your child, and use the session to map out exactly where they are and identify every gap.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-title">Tailored plan</div><div class="step-desc">Based on the first lesson, I build a focused plan targeting the areas that will make the biggest difference.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-title">Regular sessions</div><div class="step-desc">Structured lessons, practice questions, and constant reinforcement — week by week progress your child can feel.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-title">See the results</div><div class="step-desc">Your child gains confidence, clarity, and real exam readiness — with progress you can actually measure.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CRESTLINE -->
+    <section class="section-white">
+      <div class="section-inner">
+        <p class="section-eyebrow">Why choose us</p>
+        <h2 class="section-title" style="margin-bottom:1.5rem;">What sets Crestline apart</h2>
+        <div class="why-grid">
+          <div class="why-card"><div><div class="why-title">Recently sat the same exams</div><div class="why-desc">A grammar school student with the top SATs score in his year group, with recent first-hand exam experience.</div></div></div>
+          <div class="why-card"><div><div class="why-title">Targeted, not generic</div><div class="why-desc">Every session is built around your child's specific weak spots — not a one-size-fits-all curriculum pulled from a textbook.</div></div></div>
+          <div class="why-card"><div><div class="why-title">Explains like a student, not a textbook</div><div class="why-desc">Children respond better to someone close to their age who explains things the way they actually need to hear them.</div></div></div>
+          <div class="why-card"><div><div class="why-title">Proven track record</div><div class="why-desc">Students helped by Crestline have earned places at Wallington High School for Girls and Whitgift School.</div></div></div>
+          <div class="why-card"><div><div class="why-title">Online or in person</div><div class="why-desc">Learn online from home, or come to in-person lessons in Mitcham. Evenings and weekends available.</div></div></div>
+          <div class="why-card"><div><div class="why-title">First lesson always free</div><div class="why-desc">No pressure, no upfront commitment. Your child gets a real hour of teaching, and it lets both sides decide if it's the right fit before any money changes hands.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRICING -->
+    <section class="section-cream" id="pricing">
+      <div class="section-inner" style="text-align:center;">
+        <p class="section-eyebrow">Pricing</p>
+        <h2 class="section-title" style="margin-bottom:.75rem;">Tuition fees</h2>
+        <p class="fee-intro">One-to-one 11+ preparation, online or in person. Your first lesson is free.</p>
+        <div class="fee-grid">
+          <article class="fee-card"><p class="section-eyebrow">Year 4</p><h3>Foundation Programme</h3><table><thead><tr><th scope="col">Tuition</th><th scope="col">Weekly</th><th scope="col">Monthly</th></tr></thead><tbody><tr><th scope="row">1 hour per week</th><td>£25</td><td>£110</td></tr><tr><th scope="row">2 hours per week</th><td>£45</td><td>£195</td></tr><tr><th scope="row">3 hours per week</th><td>£65</td><td>£280</td></tr><tr><th scope="row">4 hours per week</th><td>£90</td><td>£390</td></tr></tbody></table></article>
+          <article class="fee-card"><p class="section-eyebrow">Year 5</p><h3>Intensive Programme</h3><table><thead><tr><th scope="col">Tuition</th><th scope="col">Weekly</th><th scope="col">Monthly</th></tr></thead><tbody><tr><th scope="row">1 hour per week</th><td>£25</td><td>£110</td></tr><tr><th scope="row">2 hours per week</th><td>£45</td><td>£195</td></tr><tr><th scope="row">3 hours per week</th><td>£65</td><td>£280</td></tr><tr><th scope="row">4 hours per week</th><td>£90</td><td>£390</td></tr></tbody></table></article>
+        </div>
+        <a href="mailto:yusuf-crestlinetutors@outlook.com?subject=Free%20First%20Lesson%20Enquiry&body=Hi%20Yusuf%2C%0A%0AI%27d%20like%20to%20book%20a%20free%20first%20lesson%20for%20my%20child.%0A%0AChild%27s%20name%3A%20%0AYear%20group%3A%20%0AArea%28s%29%20needed%3A%20%0AOnline%20or%20in%20person%3A%20%0AAvailability%20%28days%2Ftimes%29%3A%20%0A%0AThanks%21" class="btn-primary">Book your free first lesson</a>
+        <p class="fee-note">Small-group sessions at local centres are planned. <a href="mailto:yusuf-crestlinetutors@outlook.com?subject=Group%20Sessions%20Interest">Register your interest.</a></p>
+      </div>
+    </section>
+
+    <!-- 8. BOOK / CALL CTA -->
+    <section class="section-white" id="signup">
+      <div class="section-inner">
+        <p class="section-eyebrow" style="text-align:center;">Get started</p>
+        <h2 class="section-title" style="text-align:center; margin-bottom:0.75rem;">Ready to begin?</h2>
+        <p style="text-align:center; font-size:15px; color:#5c6a7e; margin-bottom:2rem;">Not sure yet? Book a free 20-minute intro call to chat first — no teaching, just questions. Ready to go? Register for your free first lesson below.</p>
+        <div class="cta-boxes">
+          <div class="cta-box">
+            <div class="cta-box-title">Free 20-minute intro call</div>
+            <div class="cta-box-desc">A quick chat with Yusuf before committing to anything — no teaching involved. Ask questions, discuss your child's needs, and see if it's the right fit.</div>
+            <a href="https://forms.cloud.microsoft/r/AnyYRjvJmZ" target="_blank" class="cta-box-btn">Book intro call</a>
+          </div>
+          <div class="cta-box blue">
+            <div class="cta-box-title">Email to book your free lesson</div>
+            <div class="cta-box-desc">Ready to get started? Send a quick email with your details and we'll confirm your free first lesson — a full hour of real teaching — within 24 hours.</div>
+            <a href="mailto:yusuf-crestlinetutors@outlook.com?subject=Free%20First%20Lesson%20Enquiry&body=Hi%20Yusuf%2C%0A%0AI%27d%20like%20to%20book%20a%20free%20first%20lesson%20for%20my%20child.%0A%0AChild%27s%20name%3A%20%0AYear%20group%3A%20%0AArea%28s%29%20needed%3A%20%0AOnline%20or%20in%20person%3A%20%0AAvailability%20%28days%2Ftimes%29%3A%20%0A%0AThanks%21" class="cta-box-btn">Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="section-white" id="faq">
+      <div class="section-inner">
+        <p class="section-eyebrow">Questions</p>
+        <h2 class="section-title" style="margin-bottom:1.5rem;">Frequently asked questions</h2>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item"><div class="faq-q">How much does tuition cost?<span class="faq-arrow">▾</span></div><div class="faq-a">£25 for one hour a week, with lower rates for more hours. See the <a href="#pricing">fee tables</a> for weekly and monthly prices.</div></div>
+          <div class="faq-item"><div class="faq-q">Is the first lesson really free?<span class="faq-arrow">▾</span></div><div class="faq-a">Yes — completely. It's a full, real lesson where I work through questions with your child, not just a quiz or a sales chat. I use it to map out their current level and identify weak spots. There's no obligation to continue and no payment required beforehand.</div></div>
+          <div class="faq-item"><div class="faq-q">Yusuf is 14 — should I be concerned?<span class="faq-arrow">▾</span></div><div class="faq-a">It's a fair question and we'd rather you asked it than wondered. Yusuf achieved the top SATs score in his year group and attends a grammar school. He sat selective school exams recently, which means his knowledge is current and his ability to relate to younger students is genuine. Lessons are online or in person at his family home in Mitcham, and parents are welcome to observe at any time.</div></div>
+          <div class="faq-item"><div class="faq-q">How do sessions work?<span class="faq-arrow">▾</span></div><div class="faq-a">Lessons are one-to-one, either online by video call or in person at Yusuf's family home in Mitcham. For online lessons you'll need a device with a camera and a stable internet connection.</div></div>
+          <div class="faq-item"><div class="faq-q">Which year groups do you teach?<span class="faq-arrow">▾</span></div><div class="faq-a">We offer 11+ preparation only: a Foundation Programme for Year 4 and an Intensive Programme for Year 5.</div></div>
+          <div class="faq-item"><div class="faq-q">What's the difference between the intro call and the first lesson?<span class="faq-arrow">▾</span></div><div class="faq-a">The 20-minute intro call is just a quick informal chat — no teaching, no pressure. It's a chance to ask questions and decide if Crestline is right for your child. The free first lesson is different: it's a full, real hour of teaching where we actually start working together, and I use it to assess exactly where your child is.</div></div>
+          <div class="faq-item"><div class="faq-q">Do you provide materials?<span class="faq-arrow">▾</span></div><div class="faq-a">Yes — practice questions and structured lesson plans are provided as part of the tutoring. Paid resources and mock tests are also coming soon via our Resources & Mock Tests page.</div></div>
+          <div class="faq-item"><div class="faq-q">Which areas of the 11+ do you cover?<span class="faq-arrow">▾</span></div><div class="faq-a">Maths, English, Verbal Reasoning and Non-Verbal Reasoning. We split session time according to what your child needs most.</div></div>
+          <div class="faq-item"><div class="faq-q">What if we need to cancel or reschedule?<span class="faq-arrow">▾</span></div><div class="faq-a">Life happens — just let me know at least 24 hours in advance and we'll reschedule at no cost.</div></div>
+          <div class="faq-item"><div class="faq-q">Are group sessions available?<span class="faq-arrow">▾</span></div><div class="faq-a">Not yet. We plan to run small-group 11+ sessions at local centres. Email us at yusuf-crestlinetutors@outlook.com to register your interest.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT CTA -->
+    <section style="background:#1d4e89; padding: 3rem 2rem; text-align:center;">
+      <h2 style="font-family:'Fraunces',serif; font-size:30px; font-weight:600; color:#fff; margin-bottom:0.75rem; letter-spacing:-0.5px;">Still have questions?</h2>
+      <p style="font-size:15px; color:rgba(255,255,255,0.75); margin-bottom:1.5rem;">Drop us an email and we'll get back to you — usually within a few hours.</p>
+      <a href="mailto:yusuf-crestlinetutors@outlook.com?subject=Tutoring Enquiry" class="btn-primary" style="background:#fff; color:#1d4e89; font-size:15px; padding:13px 28px;">Email us</a>
+      <p style="font-size:13px; color:rgba(255,255,255,0.5); margin-top:1rem;">yusuf-crestlinetutors@outlook.com</p>
+    </section>
+
+  </div><!-- end main page -->
+
+  <!-- ======== RESOURCES PAGE ======== -->
+  <div id="page-resources" class="page">
+    <section class="section-cream" style="min-height:80vh;">
+      <div class="section-inner">
+        <p class="section-eyebrow">Resources & Mock Tests</p>
+        <h2 class="section-title">11+ resources & mock tests</h2>
+        <p class="section-body">We're building a library of high-quality mock tests and revision resources for the 11+. Everything here is written by Yusuf and designed to reflect exactly what comes up in real exams. Check back soon.</p>
+        <div class="resources-grid">
+          <div class="resource-card"><span class="coming-soon-badge">Coming soon</span><div class="resource-title">11+ Mock Tests</div><div class="resource-desc">Full-length practice papers for Maths, English, Verbal and Non-Verbal Reasoning.</div></div>
+          <div class="resource-card"><span class="coming-soon-badge">Coming soon</span><div class="resource-title">Maths Revision Packs</div><div class="resource-desc">Topic-by-topic 11+ Maths practice with clear explanations.</div></div>
+          <div class="resource-card"><span class="coming-soon-badge">Coming soon</span><div class="resource-title">English Revision Packs</div><div class="resource-desc">Comprehension practice, writing frameworks and grammar drills.</div></div>
+          <div class="resource-card"><span class="coming-soon-badge">Coming soon</span><div class="resource-title">Reasoning Packs</div><div class="resource-desc">Verbal and Non-Verbal Reasoning practice, organised by question type.</div></div>
+        </div>
+        <div style="margin-top:2rem; text-align:center;">
+          <p style="font-size:14px; color:#5c6a7e; margin-bottom:1rem;">Want to be notified when resources drop?</p>
+          <a href="mailto:yusuf-crestlinetutors@outlook.com?subject=Resources%20Notification" class="btn-primary" target="_blank">Email us to be notified</a>
+        </div>
+      </div>
+    </section>
+  </div><!-- end resources page -->
+
+  <!-- FOOTER (shared) -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Crestline<span>Tutors</span></div>
+        <p class="footer-desc">One-to-one 11+ preparation for Year 4 and Year 5 children, in person in Mitcham or online. First lesson always free.</p>
+      </div>
+      <div>
+        <p class="footer-heading">11+ Preparation</p>
+        <ul class="footer-links">
+          <li><a href="#subjects" onclick="showPage('main')">Maths</a></li>
+          <li><a href="#subjects" onclick="showPage('main')">English</a></li>
+          <li><a href="#subjects" onclick="showPage('main')">Verbal Reasoning</a></li>
+          <li><a href="#subjects" onclick="showPage('main')">Non-Verbal Reasoning</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Get in touch</p>
+        <ul class="footer-links">
+          <li><a href="mailto:yusuf-crestlinetutors@outlook.com">yusuf-crestlinetutors@outlook.com</a></li>
+          <li><a href="https://www.fiverr.com" target="_blank">Fiverr</a></li>
+          <li><a href="https://www.superprof.co.uk" target="_blank">Superprof</a></li>
+          <li><a href="https://www.mypocketskill.com" target="_blank">MyPocketSkill</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Crestline Tutors · Mitcham, South London · Online sessions available nationwide</div>
+  </footer>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('faqList').addEventListener('click', function(e) {
+      const item = e.target.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  </script>
+
+</body>
+</html>
